@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="GrandCinemasKioskWPF.PrintTicketMulti" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:GrandCinemasKioskWPF" VerticalContentAlignment="Center" SizeToContent="WidthAndHeight" HorizontalAlignment="Center" Title="PrintTicket" Height="600" Width="600" Loaded="Window_Loaded">
+  <Grid Name="grd_Payment" Visibility="Visible" Margin="1 0 2 0">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <SolidColorBrush x:Key="brush" Color="Gray" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="5" />
+      <RowDefinition Height="70" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" MinHeight="11" />
+      <RowDefinition Height="auto" MinHeight="12" />
+      <RowDefinition Height="auto" MinHeight="8" />
+      <RowDefinition Height="30" />
+      <RowDefinition Height="auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="0" />
+      <ColumnDefinition Width="105" />
+      <ColumnDefinition Width="5" />
+      <ColumnDefinition Width="140" />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="1" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="1" BorderBrush="{StaticResource brush}" BorderThickness="1 1 1 1">
+      <Image Name="StrikeLogo" Grid.Row="1" Grid.Column="1" Width="220px" Height="40px" HorizontalAlignment="Center" />
+    </Border>
+    <Border Grid.Column="0" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="3" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 1">
+      <TextBlock Name="BookingId" Text="Booking ID" Grid.Column="1" Grid.Row="3" FontSize="15" />
+    </Border>
+    <Border Grid.Column="3" Padding="1 0 0 0" Grid.ColumnSpan="1" Grid.Row="3" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 1">
+      <TextBlock Name="BookingIdTxt" Grid.Row="3" Grid.Column="3" FontSize="15" />
+    </Border>
+    <Border Grid.Column="0" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="4" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 1">
+      <TextBlock Name="Movie" Text="Movie Name" Grid.Column="1" Grid.Row="4" FontSize="15" />
+    </Border>
+    <Border Grid.Column="3" Padding="1 0 0 0" Grid.ColumnSpan="1" Grid.Row="4" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 1">
+      <TextBlock Name="MovieTxt" Grid.Row="4" Grid.Column="3" FontSize="15" TextWrapping="Wrap" />
+    </Border>
+    <Border Grid.Column="0" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="5" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 1">
+      <TextBlock Name="Screen" Text="Screen" Grid.Row="5" Visibility="Visible" Grid.Column="3" FontSize="15" />
+    </Border>
+    <Border Grid.Column="3" Padding="1 0 0 0" Grid.ColumnSpan="1" Grid.Row="5" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 1">
+      <TextBlock Name="ScreenTxt" Grid.Row="5" Visibility="Visible" Grid.Column="3" FontSize="15" />
+    </Border>
+    <Border Grid.Column="0" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="6" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 1">
+      <TextBlock Name="ShowTime" Grid.Column="3" Grid.Row="2" FontSize="15" Width="auto" Text="Show Time" />
+    </Border>
+    <Border Grid.Column="3" Padding="1 0 0 0" Grid.ColumnSpan="1" Grid.Row="6" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 1">
+      <TextBlock Name="ShowTimeTxt" Grid.Row="6" TextWrapping="Wrap" Grid.Column="3" FontSize="15" />
+    </Border>
+    <Border Grid.Column="0" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="7" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 1">
+      <TextBlock Name="Seats" Text="Seats" Grid.Column="1" Grid.Row="7" FontSize="15" />
+    </Border>
+    <Border Grid.Column="3" Padding="1 0 0 0" Grid.Row="7" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 1">
+      <TextBlock Name="SeatsTxt" Grid.Row="7" Grid.Column="3" TextWrapping="Wrap" FontSize="15" />
+    </Border>
+    <Border Grid.Column="0" Padding="1 0 0 0" Grid.ColumnSpan="3" Grid.Row="8" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 1">
+      <TextBlock Name="lblQR_code" Text="QR Code" Grid.Column="1" Grid.Row="8" FontSize="15" />
+    </Border>
+    <Border Grid.Column="3" Padding="1 0 0 0" Grid.Row="8" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 1">
+      <Image Name="QR_code" HorizontalAlignment="Left" Grid.Row="8" Grid.Column="3" Height="130px" Width="130px" Stretch="UniformToFill" Margin="2" />
+    </Border>
+  </Grid>
+</Window>

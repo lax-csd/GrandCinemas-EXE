@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="GrandCinemasKioskWPF.PrintFailureReceipt" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:GrandCinemasKioskWPF" FontFamily="Calibri" VerticalContentAlignment="Center" SizeToContent="WidthAndHeight" HorizontalAlignment="Center" Title="PrintReceipt" Loaded="Window_Loaded">
+  <Grid Name="grd_PrintFailureReceipt" Visibility="Visible" Margin="10 10 2 10">
+    <FrameworkElement.Resources>
+      <ResourceDictionary>
+        <SolidColorBrush x:Key="brush" Color="Gray" />
+      </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="0" />
+      <RowDefinition Height="80" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="30" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="20" />
+      <RowDefinition Height="20" />
+      <RowDefinition Height="20" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="22" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="0" />
+      <ColumnDefinition Width="125" />
+      <ColumnDefinition Width="5" />
+      <ColumnDefinition Width="125" />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="1" Padding="0 5 0 0" Grid.ColumnSpan="3" Grid.Row="1" BorderBrush="{StaticResource brush}" BorderThickness="1 1 1 0">
+      <Image Height="72" Width="180" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Source="pack://application:,,,/grand-cinemas-logo.png" Margin="9,0,20,0" />
+    </Border>
+    <Border Grid.Column="1" Padding="0 1 0 0" Grid.ColumnSpan="3" Grid.Row="2" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 0">
+      <TextBlock Name="OnlinePickUp" TextWrapping="Wrap" HorizontalAlignment="Center" Width="250" FontWeight="Bold" FontSize="15" TextAlignment="Center">
+        <Run Text="We're sorry, we're unable to complete your purchase" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="0 1 0 0" Grid.ColumnSpan="3" Grid.Row="3" BorderBrush="{StaticResource brush}" BorderThickness="1 0 1 0">
+      <TextBlock Name="Attandance" HorizontalAlignment="Center" Width="240" FontWeight="Bold" FontSize="13" TextAlignment="Center">
+        <Run Text="Please see an attendant for assistance" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="4" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblMovieName" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Movie Name" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="4" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="MovieName" TextWrapping="Wrap" Width="125" TextAlignment="Left" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Star Wars" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="5" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblLocation" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Location" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="5" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="Location" Width="125" HorizontalAlignment="Left" FontSize="13" Margin="0,0,-2,4">
+        <Run Text="Obhur Mall - Jeddah" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="6" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblSessionDate" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Session Date" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="6" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="SessionDate" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="27/08/2021" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="7" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblSessionTime" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Session Time" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="7" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="SessionTime" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="9:55 PM" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="8" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblScreen" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Screen" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="8" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="Screen" Width="125" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Screen 20" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="9" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblSeats" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Seats (s)" />
+      </TextBlock>
+    </Border>
+    <Border Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="9" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="Seats" Width="125" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="C1" />
+      </TextBlock>
+    </Border>
+    <Border Name="BorderTkt" Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="10" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="TicketType" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Standard" />
+        <LineBreak />
+        <Run Text="55.00 SAR x 1" />
+      </TextBlock>
+    </Border>
+    <Border Name="BorderTktVal" Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="10" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="TicketTypeVal" Width="125" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="13">
+        <Run Text="55 SAR" />
+      </TextBlock>
+    </Border>
+    <Border Name="BorderTkt1" Visibility="Collapsed" Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="11" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="TicketType1" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Standard" />
+        <LineBreak />
+        <Run Text="55.00 SAR x 1" />
+      </TextBlock>
+    </Border>
+    <Border Name="BorderTktVal1" Visibility="Collapsed" Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="11" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="TicketTypeVal1" Width="125" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="13">
+        <Run Text="55 SAR" />
+      </TextBlock>
+    </Border>
+    <Border Name="BorderTkt2" Visibility="Collapsed" Grid.Column="1" Padding="2 1 0 0" Grid.ColumnSpan="3" Grid.Row="12" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="TicketType2" Width="125" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="13">
+        <Run Text="Standard" />
+        <LineBreak />
+        <Run Text="55.00 SAR x 1" />
+      </TextBlock>
+    </Border>
+    <Border Name="BorderTktVal2" Visibility="Collapsed" Grid.Column="3" Padding="1 1 0 0" Grid.ColumnSpan="1" Grid.Row="12" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="TicketTypeVal2" Width="125" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="13">
+        <Run Text="55 SAR" />
+      </TextBlock>
+    </Border>
+    <Border Name="Border_LblTotal" Grid.Column="1" Padding="2 1 0 2" Grid.ColumnSpan="3" Grid.Row="13" BorderBrush="{StaticResource brush}" BorderThickness="1 0 0 0">
+      <TextBlock Name="LblTktTotal" Width="125" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="13">
+        <Run Text="Total Ticket Price (SAR)" />
+      </TextBlock>
+    </Border>
+    <Border Name="Border_TotalVal" Grid.Column="3" Padding="1 1 0 2" Grid.ColumnSpan="1" Grid.Row="13" BorderBrush="{StaticResource brush}" BorderThickness="0 0 1 0">
+      <TextBlock Name="TotalTktVal" Width="125" HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="13">
+        <Run Text="55 SAR" />
+      </TextBlock>
+    </Border>
+  </Grid>
+</Window>

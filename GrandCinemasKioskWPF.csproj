@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>GrandCinemasKioskWPF</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+	<EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+	  <TargetFramework>net462</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+	  <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationConfig Remove="GrandCinemasKioskWPF.exe.config" />
+    <ApplicationConfig Include="GrandCinemasKioskWPF.exe.config" />
+	  <ApplicationDefinition Include="CefSharp.MinimalExample.Wpf\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="GrandCinemasKioskWPF\MainWindow.xaml" />
+    <Page Remove="GrandCinemasKioskWPF\PrintFailureReceipt.xaml" />
+    <Page Remove="GrandCinemasKioskWPF\PrintReceipt.xaml" />
+    <Page Remove="GrandCinemasKioskWPF\PrintTicket.xaml" />
+    <Page Remove="GrandCinemasKioskWPF\PrintTicketMulti.xaml" />
+    <Page Remove="GrandCinemasKioskWPF\PrintTicketNew.xaml" />
+    <Page Include="GrandCinemasKioskWPF\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Page Include="GrandCinemasKioskWPF\PrintFailureReceipt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="printfailurereceipt.xaml" />
+    <Page Include="GrandCinemasKioskWPF\PrintReceipt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="printreceipt.xaml" />
+    <Page Include="GrandCinemasKioskWPF\PrintTicket.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="printticket.xaml" />
+    <Page Include="GrandCinemasKioskWPF\PrintTicketMulti.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="printticketmulti.xaml" />
+    <Page Include="GrandCinemasKioskWPF\PrintTicketNew.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="printticketnew.xaml" />
+    <Resource Remove="grand-cinemas-logo.png" />
+    <Resource Remove="s-r-fav-icon-16x16.ico" />
+    <PackageReference Include="CefSharp.Wpf" Version="154.0.340" />
+    <PackageReference Include="FontAwesome.WPF" Version="4.7.0.9" />
+    <Resource Include="grand-cinemas-logo.png" LogicalName="grand-cinemas-logo.png" />
+    <Resource Include="s-r-fav-icon-16x16.ico" LogicalName="s+r fav icon 16x16.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Data" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>D:\React Project\Remote\GrandCinemas\GrandCinemas\GrandCinemasKiosk\GrandCinemasKiosk\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="ThoughtWorks.QRCode">
+      <HintPath>D:\React Project\Remote\GrandCinemas\GrandCinemas\GrandCinemasKiosk\GrandCinemasKiosk\ThoughtWorks.QRCode.dll</HintPath>
+    </Reference>
+    <Reference Include="SweetAlertSharp">
+      <HintPath>D:\React Project\Remote\GrandCinemas\GrandCinemas\GrandCinemasKiosk\GrandCinemasKiosk\SweetAlertSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="CefSharpLib\" />
+  </ItemGroup>
+</Project>

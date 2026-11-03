@@ -1,0 +1,10 @@
+namespace GrandCinemasKioskWPF;
+
+internal class Constants
+{
+	public static string PadReset = "<?xml version=\"1.0\"?>\r\n            <TStream>\r\n            <Transaction>\r\n           <HostOrIP>{0}</HostOrIP>\r\n            <IpPort>{1}</IpPort>\r\n            <MerchantID>{2}</MerchantID>D\r\n            <TerminalID>{3}</TerminalID>\r\n            <POSPackageID>{4}</POSPackageID>\r\n            <TranCode>EMVPadReset</TranCode>\r\n            <SecureDevice>{5}</SecureDevice>\r\n            <ComPort>{6}</ComPort>\r\n            <SequenceNo>0010010010</SequenceNo>\r\n            </Transaction>\r\n            </TStream>";
+
+	public static string ParamDownload = "<?xml version=\"1.0\"?>\r\n        <TStream>\r\n            <Admin>\r\n                <HostOrIP>{0}</HostOrIP>\r\n                <IpPort>{1}</IpPort>\r\n                <MerchantID>{2}</MerchantID>\r\n                <TerminalID>{3}</TerminalID>\r\n                <POSPackageID>{4}</POSPackageID>\r\n                <OperatorID>TEST</OperatorID>\r\n                <UserTrace>Dev1</UserTrace>\r\n                <TranCode>EMVParamDownload</TranCode>\r\n                <SecureDevice>{5}</SecureDevice>\r\n                <ComPort>{6}</ComPort>\r\n                <SequenceNo>0010010010</SequenceNo>\r\n            </Admin>\r\n        </TStream>";
+
+	public static string EMVSale = "<?xml version=\"1.0\"?>\r\n        <TStream>\r\n            <Transaction>\r\n            <HostOrIP>{0}</HostOrIP>\r\n            <IpPort>{1}</IpPort>\r\n            <MerchantID>{2}</MerchantID>\r\n            <TerminalID>{3}</TerminalID>\r\n            <POSPackageID>{4}</POSPackageID>\r\n            <TranCode>EMVSale</TranCode>\r\n            <OperatorID>{9}</OperatorID>\r\n            <UserTrace>{9}</UserTrace>\r\n            <SecureDevice>{5}</SecureDevice>\r\n            <ComPort>{6}</ComPort>\r\n            <InvoiceNo>{7}</InvoiceNo>\r\n            <RefNo>{7}</RefNo>\r\n            <Amount>\r\n            <Purchase>{8}</Purchase>\r\n            </Amount>\r\n            <SequenceNo>0010010010</SequenceNo>\r\n            <PartialAuth>Allow</PartialAuth>\r\n            </Transaction>\r\n        </TStream>";
+}

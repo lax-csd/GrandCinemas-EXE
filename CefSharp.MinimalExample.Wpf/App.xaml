@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application x:Class="CefSharp.MinimalExample.Wpf.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:binding="clr-namespace:CefSharp.MinimalExample.Wpf.Binding" xmlns:wpf="clr-namespace:CefSharp.MinimalExample.Wpf" StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <binding:TitleConverter x:Key="TitleConverter" />
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
