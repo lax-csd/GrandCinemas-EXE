@@ -15,10 +15,9 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <AppConfig>GrandCinemasKioskWPF.exe.config</AppConfig>
   </PropertyGroup>
   <ItemGroup>
-    <ApplicationConfig Remove="GrandCinemasKioskWPF.exe.config" />
-    <ApplicationConfig Include="GrandCinemasKioskWPF.exe.config" />
 	  <ApplicationDefinition Include="CefSharp.MinimalExample.Wpf\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
     <Page Remove="GrandCinemasKioskWPF\MainWindow.xaml" />
     <Page Remove="GrandCinemasKioskWPF\PrintFailureReceipt.xaml" />

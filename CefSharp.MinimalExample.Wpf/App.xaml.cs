@@ -1,5 +1,6 @@
 
 using CefSharp;
+using CefSharp.Wpf;
 using GrandCinemasKioskWPF;
 using GrandCinemasKioskWPF.Logging;
 using System;
@@ -7,8 +8,6 @@ using System.Configuration;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Windows;
 
 namespace CefSharp.MinimalExample.Wpf
@@ -36,43 +35,27 @@ namespace CefSharp.MinimalExample.Wpf
 
         public App()
         {
-            AppDomain.CurrentDomain.AssemblyResolve += Resolver;
-
             InitializeCefSharp();
 
             Exit += Application_Exit;
         }
 
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void InitializeCefSharp()
+        // The x64 build deploys the CefSharp assemblies and CEF runtime next to the exe,
+        // so the old AnyCPU x86/x64 AssemblyResolve hook is no longer needed.
+        // Cef.Shutdown runs automatically on exit (CefSharpSettings.ShutdownOnExit).
+        private void InitializeCefSharp()
         {
             var settings = new CefSettings();
 
             // Initialize CefSharp.
-            Cef.Initialize(settings);
-        }
-
-        private static Assembly Resolver(
-            object sender,
-            ResolveEventArgs args)
-        {
-            if (args.Name.StartsWith("CefSharp"))
+            if (!Cef.Initialize(settings))
             {
-                string path =
-                    args.Name.Split(new char[1] { ',' }, 2)[0] + ".dll";
-
-                string path2 = Path.Combine(
-                    AppDomain.CurrentDomain.SetupInformation.ApplicationBase,
-                    Environment.Is64BitProcess ? "x64" : "x86",
-                    path
+                ErrorLog.ErrorLogMesaage(
+                    "App.xaml.cs",
+                    "InitializeCefSharp Method: Failure: ",
+                    "Cef.Initialize returned false"
                 );
-
-                return File.Exists(path2)
-                    ? Assembly.LoadFile(path2)
-                    : null;
             }
-
-            return null;
         }
 
         protected override void OnStartup(StartupEventArgs e)

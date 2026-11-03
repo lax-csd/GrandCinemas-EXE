@@ -14,6 +14,7 @@ using System.Windows.Markup;
 using System.Xml;
 using System.Xml.Serialization;
 using CefSharp;
+using CefSharp.JavascriptBinding;
 using CefSharp.Wpf;
 using CefSharp.Wpf.Experimental;
 using eSocket;
@@ -211,7 +212,6 @@ public partial class MainWindow : Window, IComponentConnector
 				Log.OrderID = string.Empty;
 				Log.OrderID = injinorderid;
 				KnetMethodsHelper.RequestPayment(amount, trasactionid);
-				bool flag = false;
 				timer.Stop();
 				timer = new Stopwatch();
 				timer.Start();
@@ -549,10 +549,6 @@ public partial class MainWindow : Window, IComponentConnector
 
 	private CallbackObjectForJs _callBackObjectForJs;
 
-	private static bool _browser_Loaded_flag = false;
-
-	private static bool _onbrowserIsInitialized_flag = false;
-
 	// Prevent duplicate kiosk URL loads from CefSharp lifecycle events.
 	private bool _kioskUrlLoaded = false;
 
@@ -578,11 +574,16 @@ public partial class MainWindow : Window, IComponentConnector
 		{
 			InitializeComponent();
 			_browser = (ChromiumWebBrowser)new ChromiumWebBrowserWithTouchSupport();
+			// Replaces CefSharpSettings.LegacyJavascriptBindingEnabled + RegisterAsyncJsObject (removed in CefSharp 154).
+			// Legacy binding keeps window.callbackObj available on every page load without the frontend
+			// calling CefSharp.BindObjectAsync, and the legacy name converter keeps the v75 JS method names.
+			// Must be registered before the underlying browser is created.
+			_callBackObjectForJs = new CallbackObjectForJs();
+			_browser.JavascriptObjectRepository.Settings.LegacyBindingEnabled = true;
+			_browser.JavascriptObjectRepository.NameConverter = new LegacyCamelCaseJavascriptNameConverter();
+			_browser.JavascriptObjectRepository.Register("callbackObj", _callBackObjectForJs, isAsync: true, options: null);
 			main.Children.Add((UIElement)(object)_browser);
 			_browser.IsBrowserInitializedChanged += OnIsBrowserInitializedChanged;
-			((FrameworkElement)(object)_browser).Loaded += _browser_Loaded;
-			_callBackObjectForJs = new CallbackObjectForJs();
-			WebBrowserExtensions.RegisterAsyncJsObject((IWebBrowser)(object)_browser, "callbackObj", (object)_callBackObjectForJs, (BindingOptions)null);
 		}
 		catch (Exception ex)
 		{
@@ -626,21 +627,7 @@ public partial class MainWindow : Window, IComponentConnector
 					errorLog = "MainWindow     GeneratePrintTicketQRcode  " + ex2.Message;
 					WriteLogToServer(errorLog);
 				}
-				switch ("L")
-				{
-				case "L":
-					qRCodeEncoder.QRCodeErrorCorrect = QRCodeEncoder.ERROR_CORRECTION.L;
-					break;
-				case "M":
-					qRCodeEncoder.QRCodeErrorCorrect = QRCodeEncoder.ERROR_CORRECTION.M;
-					break;
-				case "Q":
-					qRCodeEncoder.QRCodeErrorCorrect = QRCodeEncoder.ERROR_CORRECTION.Q;
-					break;
-				case "H":
-					qRCodeEncoder.QRCodeErrorCorrect = QRCodeEncoder.ERROR_CORRECTION.H;
-					break;
-				}
+				qRCodeEncoder.QRCodeErrorCorrect = QRCodeEncoder.ERROR_CORRECTION.L;
 				Image image = qRCodeEncoder.Encode(MemberId);
 				image.Save(savepath, ImageFormat.Png);
 			}
@@ -668,26 +655,8 @@ public partial class MainWindow : Window, IComponentConnector
 	}
 
 
-	private void _browser_Loaded(object sender, RoutedEventArgs e)
-	{
-		try
-		{
-			if (_browser == null || !_browser.IsLoaded)
-			{
-				return;
-			}
-
-			_browser_Loaded_flag = true;
-			LoadKioskUrlOnce();
-		}
-		catch (Exception ex)
-		{
-			ErrorLog.ErrorLogMesaage("MainWindow  ", "_browser_Loaded  ", ex.Message);
-			errorLog = "MainWindow     _browser_Loaded  " + ex.Message;
-			WriteLogToServer(errorLog);
-		}
-	}
-
+	// The kiosk URL is loaded only from here: the WPF Loaded event can fire before the
+	// underlying Chromium browser exists, so it is not used as a load trigger.
 	private void OnIsBrowserInitializedChanged(object sender, DependencyPropertyChangedEventArgs e)
 	{
 		try
@@ -697,7 +666,6 @@ public partial class MainWindow : Window, IComponentConnector
 				return;
 			}
 
-			_onbrowserIsInitialized_flag = true;
 			LoadKioskUrlOnce();
 		}
 		catch (Exception ex)
