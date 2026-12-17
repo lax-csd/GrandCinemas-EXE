@@ -582,8 +582,14 @@ public partial class MainWindow : Window, IComponentConnector
 			_browser.JavascriptObjectRepository.Settings.LegacyBindingEnabled = true;
 			_browser.JavascriptObjectRepository.NameConverter = new LegacyCamelCaseJavascriptNameConverter();
 			_browser.JavascriptObjectRepository.Register("callbackObj", _callBackObjectForJs, isAsync: true, options: null);
+			// Always load the kiosk page itself from the server, never a stale cached index.html.
+			_browser.RequestHandler = new KioskRequestHandler();
 			main.Children.Add((UIElement)(object)_browser);
 			_browser.IsBrowserInitializedChanged += OnIsBrowserInitializedChanged;
+			if (IsDevToolsEnabled())
+			{
+				PrepareDockedDevTools();
+			}
 		}
 		catch (Exception ex)
 		{
@@ -693,9 +699,9 @@ public partial class MainWindow : Window, IComponentConnector
 		{
 			string text = baseAddress + "?WorkStationID=" + workStationID + "&CinemaId=" + CinemaID;
 			_browser.Load(text);
-			if (ConfigurationManager.AppSettings["ShowDevTools"].ToString() != null && !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ShowDevTools"].ToString()) && Convert.ToBoolean(ConfigurationManager.AppSettings["ShowDevTools"]))
+			if (IsDevToolsEnabled())
 			{
-				WebBrowserExtensions.ShowDevTools((IWebBrowser)(object)_browser);
+				ShowDockedDevTools();
 			}
 			Log.InfoLog("METHOD - LoadUrltoBrowser() -> BROWSER -> LOADED");
 			HideSettingsLoader();
@@ -705,6 +711,76 @@ public partial class MainWindow : Window, IComponentConnector
 		}
 	}
 
+
+	// ── Docked DevTools ──────────────────────────────────────────────────────────
+	// With ShowDevTools=true in the exe.config, DevTools is shown inside the EXE window, in a panel on the
+	// right with a draggable splitter, instead of a separate Chromium popup window.
+
+	private static DevToolsHost _devToolsHost;
+
+	private static bool IsDevToolsEnabled()
+	{
+		bool.TryParse(ConfigurationManager.AppSettings["ShowDevTools"], out bool enabled);
+		return enabled;
+	}
+
+	private void PrepareDockedDevTools()
+	{
+		splitterColumn.Width = GridLength.Auto;
+		devToolsColumn.Width = new GridLength(0.4, GridUnitType.Star);
+		kioskColumn.Width = new GridLength(0.6, GridUnitType.Star);
+		devToolsColumn.MinWidth = 200;
+		kioskColumn.MinWidth = 200;
+		devToolsSplitter.Visibility = Visibility.Visible;
+		devToolsPanel.Visibility = Visibility.Visible;
+		_devToolsHost = new DevToolsHost();
+		devToolsPanel.Child = _devToolsHost;
+		Closing += (s, e) =>
+		{
+			try
+			{
+				_browser?.GetBrowserHost()?.CloseDevTools();
+			}
+			catch (Exception)
+			{
+			}
+		};
+	}
+
+	private static void ShowDockedDevTools()
+	{
+		Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+		{
+			try
+			{
+				IBrowserHost host = _browser?.GetBrowserHost();
+				if (host == null || _devToolsHost == null)
+				{
+					return;
+				}
+				if (_devToolsHost.HostHandle == IntPtr.Zero)
+				{
+					// The panel's native window is created when it is first laid out; try again then.
+					_devToolsHost.Loaded += (s, e) => ShowDockedDevTools();
+					return;
+				}
+				if (host.HasDevTools)
+				{
+					return;
+				}
+				_devToolsHost.GetClientSize(out int width, out int height);
+				IWindowInfo windowInfo = new WindowInfo();
+				windowInfo.SetAsChild(_devToolsHost.HostHandle, 0, 0, Math.Max(width, 1), Math.Max(height, 1));
+				windowInfo.RuntimeStyle = CefRuntimeStyle.Alloy;
+				host.ShowDevTools(windowInfo, 0, 0);
+				Log.InfoLog("METHOD - ShowDockedDevTools() -> DEVTOOLS -> DOCKED");
+			}
+			catch (Exception ex)
+			{
+				Log.InfoLog("METHOD - ShowDockedDevTools() -> FAILED -> " + ex.Message);
+			}
+		}), System.Windows.Threading.DispatcherPriority.Loaded);
+	}
 
 	public static void AppNextFlow()
 	{
